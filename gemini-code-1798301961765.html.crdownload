@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 12th Batch Party (2026–27) — Queens Hub, Jaipur</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141822;
+      --text: #f3f5f8;
+      --muted: #a4adc0;
+      --accent: #f5b942;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 104px;
+    }
+    .wrap { max-width: 820px; margin: 0 auto; }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; }
+    h2 { font-size: 1.2rem; margin-bottom: 10px; }
+    .muted { color: var(--muted); font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      margin-top: 14px;
+    }
+    .pass-btn {
+      width: 100%;
+      text-align: left;
+      background: #1b2130;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      cursor: pointer;
+    }
+    .pass-btn.active {
+      border-color: var(--accent);
+      outline: 2px solid rgba(245, 185, 66, 0.35);
+    }
+    .qr-box { text-align: center; margin-top: 14px; }
+    .qr-box img {
+      max-width: 240px;
+      width: 100%;
+      border-radius: 12px;
+      background: #fff;
+      padding: 8px;
+      margin-top: 10px;
+    }
+    label { display: block; font-size: 0.9rem; margin-top: 12px; color: var(--muted); }
+    input, button.submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 1rem;
+    }
+    input { background: #0e121a; color: var(--text); }
+    button.submit {
+      background: var(--accent);
+      color: #111;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+    }
+    #status { margin-top: 12px; color: #7ef29d; font-size: 0.95rem; }
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .link-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+    .dashboard { display: none; }
+    .dashboard.open { display: block; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat {
+      background: #0e121a;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 6px;
+      text-align: left;
+    }
+    .music-bar {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: #1b2130;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      z-index: 50;
+    }
+    .music-bar button {
+      background: var(--accent);
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <p class="muted">Session 2026–27 • Queens Hub, Malviya Nagar, Jaipur</p>
+      <h1>Class 12th Batch Party</h1>
+      <p class="muted">Date: 4 January 2027 • Time: 6:00 PM onwards • Outsiders allowed (+₹200)</p>
+    </section>
+
+    <section class="card">
+      <h2>1. Select Pass & Pay UPI</h2>
+      <div class="grid">
+        <button type="button" class="pass-btn active" data-amount="1100" data-label="Class 12th">
+          <strong>Class 12th Student</strong><br />₹1,100 per person
+        </button>
+        <button type="button" class="pass-btn" data-amount="1300" data-label="Outsider">
+          <strong>Outsider Guest</strong><br />₹1,300 per person
+        </button>
+      </div>
+      <div class="qr-box">
+        <p class="muted" id="paySummary">Pay ₹1,100 to SACHIN CHOTHWANI (sachin.chothwani@ptaxis)</p>
+        <img id="qrImg" alt="UPI QR Code" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>2. Submit Payment Screenshot</h2>
+      <form id="regForm">
+        <label for="studentName">Full Name</label>
+        <input id="studentName" type="text" required placeholder="Enter your name" />
+
+        <label for="studentClass">Class / Section (or Outsider)</label>
+        <input id="studentClass" type="text" required placeholder="e.g., 12th B or Outsider" />
+
+        <label for="screenshot">Payment Screenshot</label>
+        <input id="screenshot" type="file" accept="image/*" required />
+
+        <button class="submit" type="submit">Submit Registration</button>
+        <div id="status"></div>
+      </form>
+    </section>
+
+    <section class="card dashboard" id="organizerDash">
+      <h2>Organizer Dashboard</h2>
+      <div class="stats">
+        <div class="stat"><div class="muted">Total Entries</div><strong id="totalCount">0</strong></div>
+        <div class="stat"><div class="muted">Total Collected</div><strong id="totalAmount">₹0</strong></div>
+      </div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Pass</th>
+              <th>Amount</th>
+              <th>Screenshot</th>
+            </tr>
+          </thead>
+          <tbody id="entriesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <div>Queens Hub, Malviya Nagar, Jaipur • Class 12th Batch Party 2026–27</div>
+      <button type="button" class="link-btn" id="toggleDash">Organizer View</button>
+    </footer>
+  </div>
+
+  <div class="music-bar">
+    <span id="musicLabel">Desi Boyz (0:00)</span>
+    <button type="button" id="toggleMusic">Play</button>
+  </div>
+
+  <audio id="bgAudio" src="./desi-boyz.mp3" loop preload="auto"></audio>
+
+  <script>
+    const UPI_ID = "sachin.chothwani@ptaxis";
+    const PAYEE_NAME = "SACHIN CHOTHWANI";
+    let selectedAmount = 1100;
+    let selectedLabel = "Class 12th";
+
+    const qrImg = document.getElementById("qrImg");
+    const paySummary = document.getElementById("paySummary");
+    const updateQr = () => {
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${selectedAmount}&cu=INR`;
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=${encodeURIComponent(upiUrl)}`;
+      paySummary.textContent = `Pay ₹${selectedAmount.toLocaleString("en-IN")} to ${PAYEE_NAME} (${UPI_ID})`;
+    };
+    updateQr();
+
+    document.querySelectorAll(".pass-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".pass-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedAmount = Number(btn.dataset.amount);
+        selectedLabel = btn.dataset.label;
+        updateQr();
+      });
+    });
+
+    const audio = document.getElementById("bgAudio");
+    const toggleBtn = document.getElementById("toggleMusic");
+    const startAudioFromZero = async () => {
+      try {
+        if (audio.paused) {
+          audio.currentTime = 0;
+          await audio.play();
+          toggleBtn.textContent = "Pause";
+        }
+      } catch (_) {}
+    };
+    toggleBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (audio.paused) {
+        audio.currentTime = 0;
+        await audio.play();
+        toggleBtn.textContent = "Pause";
+      } else {
+        audio.pause();
+        toggleBtn.textContent = "Play";
+      }
+    });
+    document.addEventListener("pointerdown", startAudioFromZero, { once: true });
+
+    const renderDashboard = () => {
+      const records = JSON.parse(localStorage.getItem("batchPartyEntries") || "[]");
+      document.getElementById("totalCount").textContent = records.length;
+      const sum = records.reduce((acc, r) => acc + Number(r.amount || 0), 0);
+      document.getElementById("totalAmount").textContent = `₹${sum.toLocaleString("en-IN")}`;
+      const tbody = document.getElementById("entriesBody");
+      tbody.innerHTML = records.map((r) => `
+        <tr>
+          <td>${r.name}</td>
+          <td>${r.cls}</td>
+          <td>${r.pass}</td>
+          <td>₹${Number(r.amount).toLocaleString("en-IN")}</td>
+          <td>${r.fileName || "-"}</td>
+        </tr>
+      `).join("");
+    };
+
+    document.getElementById("toggleDash").addEventListener("click", () => {
+      const dash = document.getElementById("organizerDash");
+      dash.classList.toggle("open");
+      if (dash.classList.contains("open")) renderDashboard();
+    });
+
+    document.getElementById("regForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("studentName").value.trim();
+      const cls = document.getElementById("studentClass").value.trim();
+      const file = document.getElementById("screenshot").files[0];
+      const records = JSON.parse(localStorage.getItem("batchPartyEntries") || "[]");
+      records.push({
+        name,
+        cls,
+        pass: selectedLabel,
+        amount: selectedAmount,
+        fileName: file ? file.name : "",
+        time: new Date().toISOString()
+      });
+      localStorage.setItem("batchPartyEntries", JSON.stringify(records));
+      document.getElementById("status").textContent =
+        `Saved entry for ${name} (${selectedLabel} - ₹${selectedAmount}). Send the screenshot on WhatsApp to confirm.`;
+      e.target.reset();
+      if (document.getElementById("organizerDash").classList.contains("open")) renderDashboard();
+    });
+  </script>
+</body>
+</html>
